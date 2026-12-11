@@ -24,6 +24,30 @@
           "value": "这个问题检验二顶点连通和边数为偶数这两个条件，在这两种正则度数下是否足以保证存在偶圈分解。"
         }
       },
+      "review": {
+        "boundary_cases": "Graphs below three vertices are excluded by definition. Digons are excluded in simple graphs. Cycle successor includes the closing edge, and each adjacent pair is counted in only one ordering.",
+        "correspondence": {
+          "conclusion": "The graph must admit no partition of its entire edge set into simple even cycles. The target has the affirmative existential direction of the authors’ question.",
+          "correspondence": "The finite ordinal labels all vertices, the neighbor subtype gives the local degree, and increasing adjacent pairs give one representative per edge. The cycle family and its exact edge coverage impose all conditions of an even cycle decomposition.",
+          "definitions": "Section One defines cycles as connected two-regular subgraphs and decompositions as edge partitions. In finite simple graphs the even cycles are exactly those representable by injective cyclic vertex listings of even length at least four.",
+          "hypotheses": "There is a finite undirected simple graph with at least three vertices. It is connected and remains connected after deletion of any vertex. Its degree is six or eight and its total edge count is even.",
+          "reviewer": "site-review-yLucYr7kSKfQqN7v1M7k9n_5r477Dvbf28qpdiH6jGo",
+          "scope": "The target covers all finite simple graphs of both specified degrees with no order bound. It omits palette constraints because Question One concerns existence of the uncolored decomposition itself.",
+          "source_statement": "Question One on page nine of the first arXiv version asks whether there exists a simple two-vertex-connected six- or eight-regular graph of even size with no even cycle decomposition."
+        },
+        "dependencies": "The target imports Mathlib for simple graphs, connectivity, finite cardinality and elementary arithmetic. Its statement uses no fixed upstream solution or coloring theorem.",
+        "domains": "The order, degree, number of cycles and cycle lengths are natural numbers. Vertices, cycle indices and cyclic positions range over finite types. Graph adjacency is symmetric and loopless.",
+        "evidence": {
+          "audit_sha256": "4620e3f03ea1ca09cba116cf296150e4008bda218b8371c3699db593826bbc29",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0bfb3214b26640da0975acfc0ddfe957f656e238b3004ddd5d098848563e901f"
+        },
+        "nonvacuity": "Complete bipartite graphs with both parts of size six or both parts of size eight meet the order, regularity, connectivity and even edge count assumptions. Existence of a graph meeting the additional no-decomposition condition is the open question.",
+        "preparer": "site-publication-bfe5570724acc44382989919d4c37fdc45c87f2a",
+        "reviewer": "site-review-yLucYr7kSKfQqN7v1M7k9n_5r477Dvbf28qpdiH6jGo",
+        "source_sha256": "8c92fcb505e9065390779078f602af324f75a680a4949c380fc29144f9c67070",
+        "target_digest": "151734a6741ff8c2bd3d4b2f30b24b9fcc83b7a14f80e38141190093e3892880"
+      },
       "source": {
         "authors": [
           "Alex Diko",
@@ -35,7 +59,7 @@
         "revision": "bfe5570724acc44382989919d4c37fdc45c87f2a",
         "sha256": "8c92fcb505e9065390779078f602af324f75a680a4949c380fc29144f9c67070"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "151734a6741ff8c2bd3d4b2f30b24b9fcc83b7a14f80e38141190093e3892880"
     }
   }
