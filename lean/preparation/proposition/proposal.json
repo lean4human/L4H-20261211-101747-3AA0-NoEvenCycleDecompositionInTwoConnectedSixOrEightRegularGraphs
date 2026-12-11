@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a finite simple graph $G$",
+      "id": "finite-simple-graph",
+      "lean_fragment": "∃ (n degree : ℕ) (G : SimpleGraph (Fin n)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is $d$-regular for some $d\\in\\{6,8\\}$",
+      "id": "degree-alternatives",
+      "lean_fragment": "(degree = 6 ∨ degree = 8) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A graph is $2$-vertex-connected if it has at least three vertices, is connected, and remains connected after deletion of any one vertex and its incident edges.",
+      "id": "two-vertex-connectivity",
+      "lean_fragment": "3 ≤ n ∧\n    G.Connected ∧\n    (∀ removed : Fin n, (G.induce {v : Fin n | v ≠ removed}).Connected) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A graph is $d$-regular if every vertex has degree $d$.",
+      "id": "vertex-degrees",
+      "lean_fragment": "(∀ v : Fin n, Nat.card {u : Fin n // G.Adj v u} = degree) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "has an even number of edges",
+      "id": "even-edge-count",
+      "lean_fragment": "Even (Nat.card {e : Fin n × Fin n // e.1 < e.2 ∧ G.Adj e.1 e.2}) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and has no even cycle decomposition?",
+      "id": "no-even-cycle-decomposition",
+      "lean_fragment": "¬ (∃ (cycleCount : ℕ) (length : Fin cycleCount → ℕ)\n        (vertex : (i : Fin cycleCount) → Fin (length i) → Fin n),\n      let next (i : Fin cycleCount) (j : Fin (length i)) : Fin (length i) :=\n        ⟨(j.val + 1) % length i, Nat.mod_lt _ (lt_of_le_of_lt (Nat.zero_le _) j.isLt)⟩\n      let usesEdge (i : Fin cycleCount) (u v : Fin n) : Prop :=\n        ∃ j : Fin (length i),\n          (vertex i j = u ∧ vertex i (next i j) = v) ∨\n          (vertex i j = v ∧ vertex i (next i j) = u)\n      (∀ i : Fin cycleCount,\n        4 ≤ length i ∧ Even (length i) ∧ Function.Injective (vertex i)) ∧\n      (∀ (i : Fin cycleCount) (j : Fin (length i)),\n        G.Adj (vertex i j) (vertex i (next i j))) ∧\n      (∀ (u v : Fin n), u < v → G.Adj u v → ∃! i : Fin cycleCount, usesEdge i u v))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An even cycle decomposition is a partition of the entire edge set into simple cycles of even length.",
+      "id": "simple-even-cycles",
+      "lean_fragment": "let next (i : Fin cycleCount) (j : Fin (length i)) : Fin (length i) :=\n        ⟨(j.val + 1) % length i, Nat.mod_lt _ (lt_of_le_of_lt (Nat.zero_le _) j.isLt)⟩\n      let usesEdge (i : Fin cycleCount) (u v : Fin n) : Prop :=\n        ∃ j : Fin (length i),\n          (vertex i j = u ∧ vertex i (next i j) = v) ∨\n          (vertex i j = v ∧ vertex i (next i j) = u)\n      (∀ i : Fin cycleCount,\n        4 ≤ length i ∧ Even (length i) ∧ Function.Injective (vertex i)) ∧\n      (∀ (i : Fin cycleCount) (j : Fin (length i)),\n        G.Adj (vertex i j) (vertex i (next i j))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The cycles may share vertices, and each edge belongs to exactly one cycle.",
+      "id": "edge-partition",
+      "lean_fragment": "let usesEdge (i : Fin cycleCount) (u v : Fin n) : Prop :=\n        ∃ j : Fin (length i),\n          (vertex i j = u ∧ vertex i (next i j) = v) ∨\n          (vertex i j = v ∧ vertex i (next i j) = u)\n      (∀ i : Fin cycleCount,\n        4 ≤ length i ∧ Even (length i) ∧ Function.Injective (vertex i)) ∧\n      (∀ (i : Fin cycleCount) (j : Fin (length i)),\n        G.Adj (vertex i j) (vertex i (next i j))) ∧\n      (∀ (u v : Fin n), u < v → G.Adj u v → ∃! i : Fin cycleCount, usesEdge i u v))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bfe5570724acc44382989919d4c37fdc45c87f2a",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement captures the full existence question. It uses ordinary edge partitions into simple even cycles and retains both degree alternatives in a single proposition.",
+      "credit": "Alex Diko and Ján Mazák posed this as Question One in Section Four of the first arXiv version of Even cycle decompositions of small regular graphs. The even cycle decomposition definition comes from Section One.",
+      "motivation": "The authors found no counterexample among the six- and eight-regular simple graphs of even size in their census. The question asks whether a two-vertex-connected example without an even cycle decomposition exists at any finite order.",
+      "statement": "Does there exist a finite simple graph $G$ that is $2$-vertex-connected, is $d$-regular for some $d\\in\\{6,8\\}$, has an even number of edges, and has no even cycle decomposition?",
+      "title": "Diko and Mazák’s Question One on even cycle decompositions in six- or eight-regular graphs"
+    },
+    "zh": {
+      "contribution": "形式化保留完整的存在性问题，将六正则和八正则作为同一命题中的两个备选度数，并把偶圈分解表达为对全部边的划分。",
+      "credit": "Alex Diko 和 Ján Mazák 在《Even cycle decompositions of small regular graphs》预印本第一版第四节提出问题一。偶圈分解的定义来自第一节。",
+      "motivation": "作者在有限阶普查中发现，所查边数为偶数的六正则和八正则简单图均可分解为偶圈。问题询问能否找到某个有限阶的二顶点连通例子，边数为偶数且没有偶圈分解。",
+      "statement": "是否存在一个有限简单图 $G$，它是 $2$-顶点连通的，对某个 $d\\in\\{6,8\\}$ 是 $d$-正则的，有偶数条边，且没有偶圈分解？",
+      "title": "Diko 与 Mazák 关于六正则或八正则图偶圈分解的问题一"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-101747-3AA0-NoEvenCycleDecompositionInTwoConnectedSixOrEightRegularGraphs",
+  "review_scope": {
+    "boundary_cases": "Graphs below three vertices are excluded by definition. Digons are excluded in simple graphs. Cycle successor includes the closing edge, and each adjacent pair is counted in only one ordering.",
+    "correspondence": {
+      "conclusion": "The graph must admit no partition of its entire edge set into simple even cycles. The target has the affirmative existential direction of the authors’ question.",
+      "correspondence": "The finite ordinal labels all vertices, the neighbor subtype gives the local degree, and increasing adjacent pairs give one representative per edge. The cycle family and its exact edge coverage impose all conditions of an even cycle decomposition.",
+      "definitions": "Section One defines cycles as connected two-regular subgraphs and decompositions as edge partitions. In finite simple graphs the even cycles are exactly those representable by injective cyclic vertex listings of even length at least four.",
+      "hypotheses": "There is a finite undirected simple graph with at least three vertices. It is connected and remains connected after deletion of any vertex. Its degree is six or eight and its total edge count is even.",
+      "reviewer": "site-review-yLucYr7kSKfQqN7v1M7k9n_5r477Dvbf28qpdiH6jGo",
+      "scope": "The target covers all finite simple graphs of both specified degrees with no order bound. It omits palette constraints because Question One concerns existence of the uncolored decomposition itself.",
+      "source_statement": "Question One on page nine of the first arXiv version asks whether there exists a simple two-vertex-connected six- or eight-regular graph of even size with no even cycle decomposition."
+    },
+    "dependencies": "The target imports Mathlib for simple graphs, connectivity, finite cardinality and elementary arithmetic. Its statement uses no fixed upstream solution or coloring theorem.",
+    "domains": "The order, degree, number of cycles and cycle lengths are natural numbers. Vertices, cycle indices and cyclic positions range over finite types. Graph adjacency is symmetric and loopless.",
+    "nonvacuity": "Complete bipartite graphs with both parts of size six or both parts of size eight meet the order, regularity, connectivity and even edge count assumptions. Existence of a graph meeting the additional no-decomposition condition is the open question.",
+    "preparer": "site-publication-bfe5570724acc44382989919d4c37fdc45c87f2a",
+    "reviewer": "site-review-yLucYr7kSKfQqN7v1M7k9n_5r477Dvbf28qpdiH6jGo",
+    "source_sha256": "8c92fcb505e9065390779078f602af324f75a680a4949c380fc29144f9c67070",
+    "target_digest": "151734a6741ff8c2bd3d4b2f30b24b9fcc83b7a14f80e38141190093e3892880"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alex Diko",
+      "Ján Mazák"
+    ],
+    "locator": "Question One in Section Four, page nine. The definition of an even cycle decomposition appears in Section One, page one.",
+    "path": "README.md",
+    "prior_credit": "Alex Diko and Ján Mazák posed this question in Even cycle decompositions of small regular graphs.",
+    "revision": "bfe5570724acc44382989919d4c37fdc45c87f2a",
+    "sha256": "8c92fcb505e9065390779078f602af324f75a680a4949c380fc29144f9c67070"
+  },
+  "source_digest": "8c92fcb505e9065390779078f602af324f75a680a4949c380fc29144f9c67070",
+  "sources": {
+    "README.md": {
+      "sha256": "8c92fcb505e9065390779078f602af324f75a680a4949c380fc29144f9c67070"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ (n degree : ℕ) (G : SimpleGraph (Fin n)),\n    (degree = 6 ∨ degree = 8) ∧\n    3 ≤ n ∧\n    G.Connected ∧\n    (∀ removed : Fin n, (G.induce {v : Fin n | v ≠ removed}).Connected) ∧\n    (∀ v : Fin n, Nat.card {u : Fin n // G.Adj v u} = degree) ∧\n    Even (Nat.card {e : Fin n × Fin n // e.1 < e.2 ∧ G.Adj e.1 e.2}) ∧\n    ¬ (∃ (cycleCount : ℕ) (length : Fin cycleCount → ℕ)\n        (vertex : (i : Fin cycleCount) → Fin (length i) → Fin n),\n      let next (i : Fin cycleCount) (j : Fin (length i)) : Fin (length i) :=\n        ⟨(j.val + 1) % length i, Nat.mod_lt _ (lt_of_le_of_lt (Nat.zero_le _) j.isLt)⟩\n      let usesEdge (i : Fin cycleCount) (u v : Fin n) : Prop :=\n        ∃ j : Fin (length i),\n          (vertex i j = u ∧ vertex i (next i j) = v) ∨\n          (vertex i j = v ∧ vertex i (next i j) = u)\n      (∀ i : Fin cycleCount,\n        4 ≤ length i ∧ Even (length i) ∧ Function.Injective (vertex i)) ∧\n      (∀ (i : Fin cycleCount) (j : Fin (length i)),\n        G.Adj (vertex i j) (vertex i (next i j))) ∧\n      (∀ (u v : Fin n), u < v → G.Adj u v → ∃! i : Fin cycleCount, usesEdge i u v))\n",
+    "state": "preparing",
+    "target_digest": "151734a6741ff8c2bd3d4b2f30b24b9fcc83b7a14f80e38141190093e3892880"
+  },
+  "target_id": "proposition"
+}

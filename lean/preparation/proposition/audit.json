@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Orders zero, one and two are ruled out by the separate size conjunct. Relabeling an arbitrary finite simple graph preserves all stated properties.",
+      "clause": "finite-simple-graph",
+      "conclusion": "The target asks for a counterexample to sufficiency of the conditions for decomposition, expressed as existence of a graph.",
+      "definitions": "A Mathlib simple graph uses symmetric and irreflexive adjacency, with no multiplicities. The finite vertex type represents a labeling by its cardinality.",
+      "dependencies": "The representation relies on Mathlib simple graphs and finite types. Any unlabeled graph in the paper can be labeled by a finite ordinal.",
+      "hypotheses": "The same graph is used in every condition, including connectivity, vertex degrees, edge parity and the decomposition test.",
+      "nonvacuity": "Complete bipartite graphs with six or eight vertices in each part show that finite simplicity is compatible with either allowed degree and the base conditions.",
+      "quantifiers": "There is one graph witness on some finite number of vertices, selected together with its regular degree. No order bound from the census is used.",
+      "scope_and_credit": "This is the graph of Diko and Mazák’s Question One in Section Four, page nine of the first arXiv version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree four and all degrees greater than eight lie outside the target. The two allowed degrees remain alternatives even at small orders.",
+      "clause": "degree-alternatives",
+      "conclusion": "A witness of either allowed degree answers the original question affirmatively. A negative answer has to exclude witnesses at both degrees.",
+      "definitions": "Six and eight denote the common number of neighbors of a vertex in a simple graph. A later conjunct imposes that common degree everywhere.",
+      "dependencies": "The disjunction and natural number equalities use the common degree quantified in the finite graph witness.",
+      "hypotheses": "Both alternatives inherit the same two-vertex-connectivity, even edge count and failure of decomposition.",
+      "nonvacuity": "Each regular degree can occur with the connectivity and even edge count conditions, as witnessed by the corresponding complete bipartite graph.",
+      "quantifiers": "The single degree is existentially bound with the graph, and the two allowed values form a disjunction.",
+      "scope_and_credit": "These alternatives come directly from Question One. The pair of degrees and the palette thresholds in Question Two belong to a separate question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The minimum size removes conventions about tiny graphs. Deleting an edge or demanding that some pair of vertices separates the graph would change the condition.",
+      "clause": "two-vertex-connectivity",
+      "conclusion": "Together the three conjuncts express vertex connectivity at least two and allow graphs of higher connectivity.",
+      "definitions": "The induced graph keeps all vertices other than the removed one and every original edge with both endpoints retained.",
+      "dependencies": "Uses Mathlib connectivity and induced simple graphs. The remaining-vertices predicate implements deletion together with incident edges.",
+      "hypotheses": "The size bound and original connectivity requirement accompany universal connectivity after deletion.",
+      "nonvacuity": "Each of the complete bipartite graphs of allowed degree remains connected after a deletion because both parts still have vertices.",
+      "quantifiers": "Connectivity of the induced graph is checked for every possible removed vertex of the chosen graph.",
+      "scope_and_credit": "Question One explicitly requires this condition. Section Five supplies examples with cut vertices to explain the need for it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any graph of degree six needs at least seven vertices, and any graph of degree eight needs at least nine. An isolated vertex fails either degree.",
+      "clause": "vertex-degrees",
+      "conclusion": "The condition makes the graph regular at the selected degree, rather than merely imposing a maximum degree.",
+      "definitions": "The counted subtype consists of distinct adjacent vertices. In a simple graph this number equals the number of incident edges.",
+      "dependencies": "Uses the cardinality of a finite adjacency subtype from Mathlib. Every incident edge corresponds to exactly one member of the subtype.",
+      "hypotheses": "All counted vertices lie in the finite vertex type. Symmetric irreflexive adjacency rules out a self-neighbor or parallel copies of an edge.",
+      "nonvacuity": "The two complete bipartite graphs with the matching part sizes realize the respective degrees at every vertex.",
+      "quantifiers": "Every vertex of the same graph must have the same degree selected in the existential quantifier.",
+      "scope_and_credit": "This unpacks the regularity assumption stated by Diko and Mazák in Question One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree sum gives three times the vertex count at degree six and four times at degree eight. Edge parity enforces even order only at degree six.",
+      "clause": "even-edge-count",
+      "conclusion": "The number of edges is even. This preserves the distinction between even size and even order.",
+      "definitions": "Each unordered adjacent pair has exactly one increasing ordering. Counting that subtype counts undirected edges once each.",
+      "dependencies": "Uses the linear order on the finite vertex type, symmetry and irreflexivity of adjacency, finite cardinality, and natural-number parity.",
+      "hypotheses": "The test uses increasing endpoints and actual adjacency in the finite simple graph.",
+      "nonvacuity": "The complete bipartite graphs with equal part sizes six and eight have thirty-six and sixty-four edges, respectively.",
+      "quantifiers": "The parity condition counts the entire edge set of the one chosen graph.",
+      "scope_and_credit": "This is the even size assumption in Question One. The paper identifies it as necessary for a graph with an even cycle decomposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A decomposition into any number of cycles defeats the witness. An empty family can cover only an edgeless graph, which the positive regular degree and size exclude.",
+      "clause": "no-even-cycle-decomposition",
+      "conclusion": "The nonexistence of any such family is the final required property of the graph. A finite lower bound on a color palette does not establish it.",
+      "definitions": "The inner existential describes an uncolored edge partition into simple even cycles. A family of such cycles can always be indexed by a finite ordinal.",
+      "dependencies": "Uses finite cycle indices, cyclic successor, injective vertex assignments, adjacency and unique undirected edge coverage.",
+      "hypotheses": "The negated test is on the original chosen graph and uses its own adjacency and edge set throughout.",
+      "nonvacuity": "The base assumptions occur in actual graphs. The truth of this extra failure condition remains the substance of the original question.",
+      "quantifiers": "An outer graph witness must rule out every finite choice of number of cycles, lengths and cyclic vertex assignments.",
+      "scope_and_credit": "The conclusion is Question One as posed. The recorded degree-six result for Question Two exhibits a graph admitting an even cycle decomposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A simple even cycle has length at least four. The length restriction properly excludes the two-edge cycles that can occur only with parallel edges.",
+      "clause": "simple-even-cycles",
+      "conclusion": "Each member contributes a simple cycle of even length using edges of the chosen graph, including its closing edge.",
+      "definitions": "An injective cyclic vertex listing with all consecutive pairs adjacent is a finite simple cycle. This is equivalent to a connected two-regular subgraph in this domain.",
+      "dependencies": "Finite positions, modular arithmetic, injectivity and graph adjacency encode the cycles. The proof of positivity for the modulus follows from the existence of the given position.",
+      "hypotheses": "The successor wraps from the last position to the first. Adjacency pairs need not be induced because the paper takes subgraphs and allows chords in the ambient graph.",
+      "nonvacuity": "An ordinary four-cycle satisfies the cycle predicates, and even cycles of larger lengths are also permitted.",
+      "quantifiers": "Every cycle must satisfy the length and injectivity tests. Every position in every cycle must have an adjacent successor.",
+      "scope_and_credit": "The equivalence uses the definition in Section One, page one, specialized to the simple graphs specified in Question One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The modular successor includes the edge at the wraparound position. An empty cycle family cannot satisfy the required coverage for these positive-degree graphs.",
+      "clause": "edge-partition",
+      "conclusion": "Every edge is covered once and distinct cycles share no edge. Overlap of their vertex sets is allowed without any color condition.",
+      "definitions": "The edge-use predicate allows either orientation of its consecutive endpoints. Injectivity and length at least four prevent an edge from repeating within one cycle.",
+      "dependencies": "Uses symmetric graph adjacency, cyclic successor and existence of a unique cycle index in the finite family.",
+      "hypotheses": "Each cycle already uses actual graph edges at all positions. Increasing order selects one representative for each unordered edge of the graph.",
+      "nonvacuity": "Edge-disjoint cycles that meet at a vertex can form an edge partition without violating any coverage condition.",
+      "quantifiers": "For every adjacent pair in increasing order there exists exactly one cycle index whose cyclic vertex list uses the edge.",
+      "scope_and_credit": "The condition is exactly the edge partition of Section One. Pairwise vertex disjointness within a color class belongs to the separate index question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0bfb3214b26640da0975acfc0ddfe957f656e238b3004ddd5d098848563e901f",
+  "repository": "lean4human/L4H-20261211-101747-3AA0-NoEvenCycleDecompositionInTwoConnectedSixOrEightRegularGraphs",
+  "reviewer_operation": "site-review-yLucYr7kSKfQqN7v1M7k9n_5r477Dvbf28qpdiH6jGo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README contains the whole of Question One and expands the definitions required to interpret it. The numbered text in Section Four and the definitions in Section One match the graph domain, both degree choices, two-vertex-connectivity, even edge count and lack of an even cycle decomposition. The cycle and edge partition clauses together cover every inner requirement. The later multigraph equivalence, cut-vertex examples and graphs of finite index do not change the original question.",
+  "source_digest": "8c92fcb505e9065390779078f602af324f75a680a4949c380fc29144f9c67070",
+  "target_id": "proposition"
+}
