@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-101747-3AA0-NoEvenCycleDecompositionInTwoConnectedSixOrEightRegularGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a finite simple graph $G$ that is $2$-vertex-connected, is $d$-regular for some $d\\in\\{6,8\\}$, has an even number of edges, and has no even cycle decomposition?",
+          "title": "Diko and Mazák’s Question One on even cycle decompositions in six- or eight-regular graphs",
+          "value": "The question tests whether two-vertex-connectivity and even edge count suffice for an even cycle decomposition in both of these regular degrees."
+        },
+        "zh": {
+          "statement": "是否存在一个有限简单图 $G$，它是 $2$-顶点连通的，对某个 $d\\in\\{6,8\\}$ 是 $d$-正则的，有偶数条边，且没有偶圈分解？",
+          "title": "Diko 与 Mazák 关于六正则或八正则图偶圈分解的问题一",
+          "value": "这个问题检验二顶点连通和边数为偶数这两个条件，在这两种正则度数下是否足以保证存在偶圈分解。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alex Diko",
+          "Ján Mazák"
+        ],
+        "locator": "Question One in Section Four, page nine. The definition of an even cycle decomposition appears in Section One, page one.",
+        "path": "README.md",
+        "prior_credit": "Alex Diko and Ján Mazák posed this question in Even cycle decompositions of small regular graphs.",
+        "revision": "bfe5570724acc44382989919d4c37fdc45c87f2a",
+        "sha256": "8c92fcb505e9065390779078f602af324f75a680a4949c380fc29144f9c67070"
+      },
+      "state": "preparing",
+      "target_digest": "151734a6741ff8c2bd3d4b2f30b24b9fcc83b7a14f80e38141190093e3892880"
+    }
+  }
 }
